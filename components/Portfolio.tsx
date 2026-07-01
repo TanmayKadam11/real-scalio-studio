@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import SectionHeader from "@/components/SectionHeader";
@@ -7,46 +8,35 @@ import { cn } from "@/lib/utils";
 
 const projects = [
   {
-    title: "Luxury Dental Clinic",
-    category: "Healthcare",
-    result: "Stronger patient inquiries",
-    gradient: "from-blue-600 via-cyan-500 to-slate-900",
-    mockupElements: { chart: true, ctaBtn: true, testimonial: false },
-  },
-  {
-    title: "Elite Roofing Company",
-    category: "Home Services",
-    result: "More qualified leads",
-    gradient: "from-orange-600 via-amber-500 to-slate-900",
-    mockupElements: { chart: false, ctaBtn: true, testimonial: true },
-  },
-  {
-    title: "Modern Restaurant",
-    category: "Hospitality",
-    result: "Increased reservations",
-    gradient: "from-rose-600 via-pink-500 to-slate-900",
-    mockupElements: { chart: true, ctaBtn: false, testimonial: true },
-  },
-  {
-    title: "Premium Real Estate",
-    category: "Real Estate",
-    result: "Better qualified inquiries",
+    title: "Flux AI",
+    category: "Advanced",
+    image: "/projects/flux-ai-dashboard.png",
+    result: "AI Automation Platform for modern businesses.",
+    status: "LIVE",
+    live: "https://flux-ai-dusky.vercel.app/",
+    github: "https://github.com/TanmayKadam11/flux-ai",
     gradient: "from-violet-600 via-indigo-500 to-slate-900",
-    mockupElements: { chart: true, ctaBtn: true, testimonial: false },
+    mockupElements: { chart: false, ctaBtn: false, testimonial: false },
   },
   {
-    title: "Law Firm Website",
-    category: "Legal",
-    result: "More consultation requests",
-    gradient: "from-emerald-600 via-teal-500 to-slate-900",
-    mockupElements: { chart: false, ctaBtn: true, testimonial: true },
+    title: "Restaurant Website",
+    category: "Standard",
+    result: "Coming Soon",
+    status: "COMING",
+    live: "",
+    github: "",
+    gradient: "from-rose-600 via-pink-500 to-slate-900",
+    mockupElements: { chart: false, ctaBtn: false, testimonial: true },
   },
   {
-    title: "Fitness Studio",
-    category: "Fitness",
-    result: "Increased member inquiries",
-    gradient: "from-fuchsia-600 via-purple-500 to-slate-900",
-    mockupElements: { chart: true, ctaBtn: true, testimonial: false },
+    title: "Roofing Company",
+    category: "Premium",
+    result: "Coming Soon",
+    status: "COMING",
+    live: "",
+    github: "",
+    gradient: "from-orange-600 via-amber-500 to-slate-900",
+    mockupElements: { chart: false, ctaBtn: false, testimonial: false },
   },
 ];
 
@@ -63,11 +53,11 @@ export default function Portfolio() {
             label="Portfolio"
             title={
               <>
-                Work that{" "}
-                <span className="text-blue-400">drives real results</span>
+                Featured{" "}
+                <span className="text-blue-400">Portfolio Projects</span>
               </>
             }
-            description="Concept projects showcasing how we design for trust, clarity, and conversion across industries US business owners operate in."
+            description="A selection of premium websites and applications we've built. More industry-specific case studies are being added as our portfolio grows."
           />
         </div>
 
@@ -98,11 +88,34 @@ export default function Portfolio() {
                 whileHover={{ scale: 1.015 }}
                 transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
               >
-                <div className="absolute inset-0 bg-linear-to-t from-card via-transparent to-transparent" />
-                
+                {project.image && (
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover object-top"
+                  />
+                )}
+                <div
+                  className={`absolute inset-0 ${
+                    project.image
+                    ? "bg-black/20"
+                    : "bg-linear-to-t from-card via-transparent to-transparent"
+                  }`}
+                />
+
                 {/* Category Badge */}
                 <div className="absolute top-4 right-4 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
                   {project.category}
+                    <div
+                      className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wide ${
+                        project.status === "LIVE"
+                        ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/20"
+                        : "bg-amber-500/15 text-amber-400 border border-amber-500/20"
+                      }`}
+                    >
+                      {project.status}
+                  </div>
                 </div>
 
                 {/* Mockup Elements */}
@@ -118,12 +131,7 @@ export default function Portfolio() {
                   </div>
                 )}
 
-                {project.mockupElements.ctaBtn && (
-                  <div className="absolute bottom-4 right-4 px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-xs font-medium text-white backdrop-blur-md">
-                    Learn more →
-                  </div>
-                )}
-
+               
                 {project.mockupElements.testimonial && (
                   <div className="absolute bottom-4 left-4 text-xs text-white/60">
                     ★★★★★
@@ -139,14 +147,21 @@ export default function Portfolio() {
                 <p className="mt-3 text-sm font-medium text-emerald-400/95">
                   {project.result}
                 </p>
-                <motion.button
-                  type="button"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-zinc-400 transition-colors duration-300 group-hover:text-white"
-                  whileHover={{ gap: "8px" }}
-                >
-                  View case study
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </motion.button>
+                  {project.status === "LIVE" ? (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:text-white transition-colors"
+                    >
+                      Live Demo
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  ) : (
+                    <span className="mt-6 inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-400">
+                      Coming Soon
+                    </span>
+                  )}
               </div>
             </motion.article>
           ))}

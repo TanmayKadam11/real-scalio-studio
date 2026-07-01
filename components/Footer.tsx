@@ -42,11 +42,11 @@ export default function Footer() {
               impress.
             </p>
             <a
-              href="mailto:hello@scaliostudio.com"
+              href="mailto:scaliostudio.ai@gmail.com"
               className="inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white group"
             >
               <Mail className="h-4 w-4" />
-              hello@scaliostudio.com
+              scaliostudio.ai@gmail.com
             </a>
           </div>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import SectionHeader from "@/components/SectionHeader";
 import { Input } from "@/components/ui/input";
@@ -11,8 +12,8 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "hello@scaliostudio.com",
-    href: "mailto:hello@scaliostudio.com",
+    value: "scaliostudio.ai@gmail.com",
+    href: "mailto:scaliostudio.ai@gmail.com",
   },
   {
     icon: Phone,
@@ -29,6 +30,42 @@ const contactInfo = [
 ];
 
 export default function Contact() {
+  const [loading, setLoading] = useState(false);
+const [success, setSuccess] = useState("");
+
+const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  setLoading(true);
+  setSuccess("");
+
+  const form = e.currentTarget;
+
+  const body = {
+    name: (form.elements.namedItem("name") as HTMLInputElement).value,
+    email: (form.elements.namedItem("email") as HTMLInputElement).value,
+    business: (form.elements.namedItem("business") as HTMLInputElement).value,
+    message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+  };
+
+  const res = await fetch("/api/contact", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+
+  setLoading(false);
+
+  if (res.ok) {
+    setSuccess("✅ Thank you! We'll contact you within 24 hours.");
+    form.reset();
+  } else {
+    setSuccess("❌ Something went wrong. Please email us directly.");
+  }
+};
+
   return (
     <section id="contact" className="relative py-24 sm:py-32 section-gradient-top">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -96,7 +133,7 @@ export default function Contact() {
           >
             <form
               className="space-y-5 p-6 sm:p-8"
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={handleSubmit}
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
@@ -108,8 +145,9 @@ export default function Contact() {
                   </label>
                   <Input
                     id="name"
+                    name="name"
                     placeholder="John Smith"
-                    className="border-white/15 bg-white/[0.05] text-white placeholder:text-zinc-500 focus:bg-white/[0.08] focus:border-white/25 transition-all"
+                    className="..."
                   />
                 </div>
                 <div>
@@ -121,9 +159,10 @@ export default function Contact() {
                   </label>
                   <Input
                     id="email"
+                    name="email"
                     type="email"
                     placeholder="john@yourbusiness.com"
-                    className="border-white/15 bg-white/[0.05] text-white placeholder:text-zinc-500 focus:bg-white/[0.08] focus:border-white/25 transition-all"
+                    className="..."
                   />
                 </div>
               </div>
@@ -137,8 +176,9 @@ export default function Contact() {
                 </label>
                 <Input
                   id="business"
+                  name="business"
                   placeholder="Your Company LLC"
-                  className="border-white/15 bg-white/[0.05] text-white placeholder:text-zinc-500 focus:bg-white/[0.08] focus:border-white/25 transition-all"
+                  className="..."
                 />
               </div>
 
@@ -151,6 +191,7 @@ export default function Contact() {
                 </label>
                 <Textarea
                   id="message"
+                  name="message"
                   rows={5}
                   placeholder="What does your business do? What are you hoping to achieve with a new website?"
                   className="resize-none border-white/15 bg-white/[0.05] text-white placeholder:text-zinc-500 focus:bg-white/[0.08] focus:border-white/25 transition-all"
@@ -164,12 +205,19 @@ export default function Contact() {
                 borderRadius="12px"
                 className="w-full py-3 text-sm font-medium"
               >
-                Request Your Assessment
+                {loading ? "Sending..." : "Request Your Assessment"}
               </ShimmerButton>
 
               <p className="text-center text-xs text-zinc-500">
                 We respect your privacy. No spam, ever.
               </p>
+
+              {success && (
+                <p className="text-center text-sm text-green-400">
+                  {success}
+                </p>
+              )}
+
             </form>
           </MagicCard>
         </div>
