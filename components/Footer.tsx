@@ -18,28 +18,32 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/[0.06] bg-background">
-      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-blue-500/20 to-transparent" />
+    <footer className="relative border-t border-white/[0.12] bg-background">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute top-0 left-1/4 w-[500px] h-[300px] rounded-full bg-blue-600/[0.02] blur-[120px]" />
+        <div className="absolute bottom-1/3 right-1/3 w-[400px] h-[400px] rounded-full bg-violet-600/[0.015] blur-[100px]" />
+      </div>
+      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-blue-500/30 to-transparent" />
 
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Link href="#" className="inline-flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-blue-500 to-violet-600 text-sm font-bold text-white">
+      <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24">
+        <div className="grid gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-5 space-y-6">
+            <Link href="/" className="inline-flex items-center gap-2.5 group transition-all duration-300 hover:opacity-90" aria-label="Scalio Studio - Home">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-linear-to-br from-blue-500 to-violet-600 text-sm font-bold text-white shadow-lg shadow-blue-500/30 group-hover:shadow-blue-500/50 transition-all duration-500">
                 S
               </span>
-              <span className="text-lg font-semibold tracking-tight text-white">
+              <span className="text-lg font-bold tracking-tight text-white">
                 Scalio Studio
               </span>
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-zinc-400">
+            <p className="max-w-sm text-sm leading-relaxed text-zinc-400">
               Premium web design and AI automation for US business owners who
               refuse to settle for a template. Built to convert. Designed to
               impress.
             </p>
             <a
               href="mailto:hello@scaliostudio.com"
-              className="mt-6 inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
+              className="inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white group"
             >
               <Mail className="h-4 w-4" />
               hello@scaliostudio.com
@@ -101,7 +105,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-8 sm:flex-row">
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/[0.1] pt-8 sm:flex-row">
           <p className="text-sm text-zinc-600">
             © {new Date().getFullYear()} Scalio Studio. All rights reserved.
           </p>

@@ -7,6 +7,7 @@ import { ShimmerButton } from "@/components/ui/shimmer-button";
 
 const links = [
   { href: "#services", label: "Services" },
+  { href: "#why", label: "Why Us" },
   { href: "#process", label: "Process" },
   { href: "#portfolio", label: "Portfolio" },
   { href: "#pricing", label: "Pricing" },
@@ -35,14 +36,14 @@ export default function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
         scrolled
-          ? "border-b border-white/[0.06] bg-background/80 backdrop-blur-xl"
+          ? "border-b border-white/[0.12] bg-background/70 shadow-lg shadow-black/30 backdrop-blur-2xl"
           : "bg-transparent"
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:py-5">
-        <a href="#" className="group flex items-center gap-2.5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:py-4">
+        <a href="/" className="group flex items-center gap-2.5" aria-label="Scalio Studio - Home">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-blue-500 to-violet-600 text-sm font-bold text-white shadow-lg shadow-blue-500/20">
             S
           </span>
@@ -51,12 +52,12 @@ export default function Navbar() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1.5 lg:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="rounded-lg px-3.5 py-2 text-sm text-zinc-400 transition-colors hover:bg-white/[0.04] hover:text-white"
+              className="rounded-lg px-3.5 py-2 text-sm text-zinc-400 transition-all duration-400 hover:bg-white/[0.08] hover:text-white hover:shadow-md hover:shadow-blue-500/10"
             >
               {link.label}
             </a>
@@ -75,7 +76,7 @@ export default function Navbar() {
                 ?.scrollIntoView({ behavior: "smooth" })
             }
           >
-            Book Free Strategy Call
+            Book a Strategy Call
           </ShimmerButton>
         </div>
 
@@ -90,7 +91,7 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/[0.06] bg-background/95 backdrop-blur-xl lg:hidden">
+        <div className="border-t border-white/[0.12] bg-background/98 backdrop-blur-2xl lg:hidden shadow-lg shadow-black/20">
           <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4">
             {links.map((link) => (
               <a
@@ -114,7 +115,7 @@ export default function Navbar() {
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
             >
-              Book Free Strategy Call
+              Book a Strategy Call
             </ShimmerButton>
           </nav>
         </div>

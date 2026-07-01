@@ -29,14 +29,14 @@ export default function SectionHeader({
         className
       )}
     >
-      <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-zinc-400">
+      <span className="inline-flex items-center rounded-full border border-white/8 bg-white/[0.04] px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-blue-300">
         {label}
       </span>
-      <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+      <h2 className="mt-8 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl leading-[1.2]">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
+        <p className="mt-6 text-base leading-relaxed text-zinc-400 sm:text-lg">
           {description}
         </p>
       )}

@@ -30,34 +30,40 @@ const contactInfo = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative py-24 sm:py-32">
+    <section id="contact" className="relative py-24 sm:py-32 section-gradient-top">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/4 left-1/4 w-[600px] h-[400px] rounded-full bg-blue-600/[0.025] blur-[140px]" />
+        <div className="absolute bottom-1/4 right-1/3 w-[700px] h-[500px] rounded-full bg-indigo-600/[0.02] blur-[120px]" />
+      </div>
       <div className="section-divider mx-auto mb-24 max-w-7xl" />
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader
-          label="Contact"
-          title={
-            <>
-              Ready to grow your business{" "}
-              <span className="text-blue-400">online?</span>
-            </>
-          }
-          description="Tell us about your business and goals. We'll respond within 24 hours with next steps — no pressure, no hard sell."
-        />
+      <div className="relative mx-auto max-w-7xl px-6 space-y-12 sm:space-y-16">
+        <div>
+          <SectionHeader
+            label="Contact"
+            title={
+              <>
+                Ready to Dominate Your Market{" "}
+                <span className="text-blue-400">Online?</span>
+              </>
+            }
+            description="Tell us about your business. We'll respond within 24 business hours with honest assessment of whether we're a good fit. No automated responses, no high-pressure sales."
+          />
+        </div>
 
-        <div className="mt-16 grid gap-10 lg:grid-cols-5">
+        <div className="grid gap-12 lg:grid-cols-5">
           <div className="space-y-6 lg:col-span-2">
             {contactInfo.map((item) => {
               const Icon = item.icon;
               const content = (
-                <div className="flex items-start gap-4 rounded-xl border border-white/[0.06] bg-card/30 p-5 transition-colors hover:border-white/10">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 ring-1 ring-blue-500/20">
-                    <Icon className="h-4 w-4 text-blue-400" />
+                <div className="flex items-start gap-4 rounded-xl border border-white/[0.12] bg-gradient-to-br from-white/[0.06] to-white/[0.01] p-5 transition-all duration-700 hover:border-white/25 hover:bg-white/[0.08] hover:shadow-xl hover:shadow-blue-500/15">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-500/15 ring-1 ring-blue-500/30">
+                    <Icon className="h-4.5 w-4.5 text-blue-400" />
                   </div>
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+                  <div className="space-y-0.5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-blue-400/80">
                       {item.label}
                     </p>
-                    <p className="mt-1 text-sm text-zinc-200">{item.value}</p>
+                    <p className="text-sm font-medium text-zinc-200">{item.value}</p>
                   </div>
                 </div>
               );
@@ -71,23 +77,22 @@ export default function Contact() {
               );
             })}
 
-            <div className="rounded-xl border border-white/[0.06] bg-linear-to-br from-blue-500/10 to-violet-500/5 p-6">
-              <p className="text-sm font-medium text-white">
-                Free 30-minute strategy call
+            <div className="rounded-xl border border-white/[0.15] bg-linear-to-br from-blue-500/20 to-violet-500/10 p-6 shadow-lg shadow-blue-500/20">
+              <p className="text-sm font-semibold text-white">
+                What to expect from our conversation
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                Walk away with actionable recommendations for your website —
-                whether you hire us or not.
+              <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                We'll discuss your business, current web presence, and goals. If we're a good fit, we'll give you actionable next steps. If not, we'll be honest about it.
               </p>
             </div>
           </div>
 
           <MagicCard
-            className="rounded-2xl lg:col-span-3"
+            className="rounded-2xl lg:col-span-3 border border-white/[0.15]"
             gradientFrom="#3b82f6"
             gradientTo="#8b5cf6"
             gradientColor="#0f172a"
-            gradientOpacity={0.4}
+            gradientOpacity={0.45}
           >
             <form
               className="space-y-5 p-6 sm:p-8"
@@ -104,7 +109,7 @@ export default function Contact() {
                   <Input
                     id="name"
                     placeholder="John Smith"
-                    className="border-white/10 bg-white/[0.03] text-white placeholder:text-zinc-600"
+                    className="border-white/15 bg-white/[0.05] text-white placeholder:text-zinc-500 focus:bg-white/[0.08] focus:border-white/25 transition-all"
                   />
                 </div>
                 <div>
@@ -118,7 +123,7 @@ export default function Contact() {
                     id="email"
                     type="email"
                     placeholder="john@yourbusiness.com"
-                    className="border-white/10 bg-white/[0.03] text-white placeholder:text-zinc-600"
+                    className="border-white/15 bg-white/[0.05] text-white placeholder:text-zinc-500 focus:bg-white/[0.08] focus:border-white/25 transition-all"
                   />
                 </div>
               </div>
@@ -133,7 +138,7 @@ export default function Contact() {
                 <Input
                   id="business"
                   placeholder="Your Company LLC"
-                  className="border-white/10 bg-white/[0.03] text-white placeholder:text-zinc-600"
+                  className="border-white/15 bg-white/[0.05] text-white placeholder:text-zinc-500 focus:bg-white/[0.08] focus:border-white/25 transition-all"
                 />
               </div>
 
@@ -148,7 +153,7 @@ export default function Contact() {
                   id="message"
                   rows={5}
                   placeholder="What does your business do? What are you hoping to achieve with a new website?"
-                  className="resize-none border-white/10 bg-white/[0.03] text-white placeholder:text-zinc-600"
+                  className="resize-none border-white/15 bg-white/[0.05] text-white placeholder:text-zinc-500 focus:bg-white/[0.08] focus:border-white/25 transition-all"
                 />
               </div>
 
@@ -159,7 +164,7 @@ export default function Contact() {
                 borderRadius="12px"
                 className="w-full py-3 text-sm font-medium"
               >
-                Send Inquiry
+                Request Your Assessment
               </ShimmerButton>
 
               <p className="text-center text-xs text-zinc-500">
