@@ -10,47 +10,53 @@ import { cn } from "@/lib/utils";
 const plans = [
   {
     name: "Launch",
-    price: "$2,499",
+    originalPrice: "$249",
+    price: "$149",
     period: "one-time",
-    description: "Your fastest path to online credibility. 1-page authority site with lead capture built in. Typical delivery: 10-14 days.",
+    description:
+      "Perfect for new businesses. A high-converting landing page designed to build trust and generate qualified leads.",
     popular: false,
     features: [
-      "Custom brand-aligned website",
+      "1 High-Converting Landing Page",
+      "Custom brand-aligned design",
       "Mobile-first responsive design",
       "Lead capture & email integration",
-      "SEO foundation with on-page optimization",
-      "Google Analytics setup & tracking",
-      "Typical 10-14 day delivery",
+      "Basic SEO + Google Analytics",
+      "5–7 business days delivery",
     ],
   },
   {
     name: "Growth",
-    price: "$4,999",
+    originalPrice: "$699",
+    price: "$399",
     period: "one-time",
-    description: "Our most popular plan. Multi-page strategic site with AI automation. Designed to attract qualified leads and convert visitors.",
+    description:
+      "Our most popular package for businesses ready to grow with a strategic multi-page website and automation.",
     popular: true,
     features: [
-      "Up to 5 conversion-optimized pages",
-      "Revenue-focused strategic design",
-      "Performance optimization (2.5s load time)",
+      "Up to 5 custom pages",
+      "Conversion-focused premium design",
+      "Performance optimization",
       "AI chatbot with lead qualification",
-      "Advanced CRM & form automation",
-      "14 days priority support included",
+      "CRM & form automation",
+      "10–14 days delivery + 14 days support",
     ],
   },
   {
     name: "Scale",
-    price: "$9,999",
-    period: "one-time",
-    description: "Enterprise-grade platform for serious growth. Unlimited pages, complex automation, full marketing tech stack.",
+    originalPrice: "$1,999",
+    price: "Starting at $999",
+    period: "",
+    description:
+      "Enterprise-grade custom solutions with AI, automation and scalable infrastructure.",
     popular: false,
     features: [
       "Unlimited custom pages",
-      "Multi-workflow AI automation",
-      "Payment gateway & booking systems",
-      "SEO strategy + content calendar",
-      "Monthly conversion optimization cycles",
-      "30 days white-glove support & strategy",
+      "AI automation workflows",
+      "Dashboard & API integrations",
+      "Booking & payment systems",
+      "SEO strategy & content planning",
+      "30 days priority support",
     ],
   },
 ];
@@ -73,8 +79,21 @@ export default function Pricing() {
                 <span className="text-blue-400">Clear ROI</span>
               </>
             }
-            description="One-time investment. No recurring fees. Transparent pricing designed around your growth stage."
+            description="One-time pricing. No hidden monthly fees. Built for businesses that want measurable growth."
           />
+          <div className="mt-6 flex justify-center">
+            <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400">
+              🚀 Limited Launch Pricing — Available for our first 10 clients.
+            </span>
+          </div>
+
+
+          <div className="flex justify-center">
+            <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400">
+              🚀 Limited Launch Pricing – Available for our first 10 clients.
+            </span>
+          </div>
+
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
@@ -111,11 +130,26 @@ export default function Pricing() {
                   </h3>
                   <p className="mt-2 text-sm text-zinc-400">{plan.description}</p>
 
-                  <div className="mt-6 flex items-baseline gap-1">
-                    <span className="text-4xl font-semibold tracking-tight text-white">
-                      {plan.price}
+                  <div className="mt-6">
+                    <div className="text-sm text-zinc-500 line-through">
+                      {plan.originalPrice}
+                    </div>
+
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-4xl font-semibold tracking-tight text-white">
+                        {plan.price}
+                      </span>
+
+                      {plan.period && (
+                        <span className="text-sm text-zinc-500">
+                          {plan.period}
+                        </span>
+                      )}
+                    </div>
+
+                    <span className="mt-2 inline-flex rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-medium text-emerald-400 border border-emerald-500/20">
+                      🚀 Limited Launch Offer
                     </span>
-                    <span className="text-sm text-zinc-500">{plan.period}</span>
                   </div>
 
                   <ul className="mt-8 flex-1 space-y-3">
@@ -160,14 +194,14 @@ export default function Pricing() {
         </div>
 
         <p className="mt-10 text-center text-sm text-zinc-500">
-          Need something custom?{" "}
+          Need something outside these packages?{" "}
           <a
             href="#contact"
             className="text-blue-400 underline-offset-4 hover:underline"
           >
             Book a free strategy call
           </a>{" "}
-          and we&apos;ll build a tailored proposal.
+          and we'll prepare a custom proposal tailored to your business.
         </p>
       </div>
     </section>
