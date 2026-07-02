@@ -83,14 +83,7 @@ export default function Pricing() {
           />
           <div className="mt-6 flex justify-center">
             <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400">
-              🚀 Limited Launch Pricing — Available for our first 10 clients.
-            </span>
-          </div>
-
-
-          <div className="flex justify-center">
-            <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400">
-              🚀 Limited Launch Pricing – Available for our first 10 clients.
+              🚀 Limited-Time Launch Pricing
             </span>
           </div>
 
